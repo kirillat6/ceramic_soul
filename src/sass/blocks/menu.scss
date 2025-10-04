@@ -1,0 +1,41 @@
+@use "/src/sass/base/variables.scss" as v;
+
+.menu {
+	display: none;
+}
+
+@media screen and (max-width: 767px) {
+	.menu {
+		transition: all 0.3s ease-in;
+		display: none;
+		position: fixed;
+		top: 0;
+		left: -100%;
+		overflow: hidden;
+		width: 100vw;
+		height: 100vh;
+		background-color: v.$light;
+		padding: 114px 20px 20px 24px;
+		&__links {
+			display: flex;
+			flex-direction: column;
+			row-gap: 25px;
+		}
+		&__link {
+			list-style-type: none;
+			text-transform: uppercase;
+			font-size: 20px;
+			line-height: normal;
+			color: v.$dark;
+		}
+		&__close {
+			&::before {
+				content: "\2715";
+				display: block;
+				position: absolute;
+				top: 50px;
+				left: 10px;
+			}
+		}
+	}
+}
